@@ -58,6 +58,16 @@ button:hover { background: #0055bb; }
     max-width: 600px;
     margin: 25px auto;
 }
+
+.order-button {
+    background: #20b858;
+    font-size: 16px;
+    padding: 14px 22px;
+}
+
+.order-button:hover {
+    background: #168b40;
+}
 </style>
 </head>
 
@@ -118,7 +128,15 @@ Add to Cart
 <h2>🛒 Shopping Cart</h2>
 <div id="items">Your cart is empty.</div>
 <h3 id="total">Total: ₹0</h3>
+
 <button onclick="clearCart()">Clear Cart</button>
+
+<br>
+
+<button class="order-button" onclick="orderWhatsApp()">
+Place Order on WhatsApp
+</button>
+
 </div>
 
 <footer>
@@ -184,6 +202,38 @@ function showCart() {
         "Total: ₹" + total;
 }
 
+function orderWhatsApp() {
+
+    if (Object.keys(cart).length === 0) {
+        alert("Please add products to your cart first!");
+        return;
+    }
+
+    let message = "Hello A.A INNOVIX! I want to place an order:\n\n";
+    let total = 0;
+
+    for (let name in cart) {
+        let item = cart[name];
+        let subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        message += name + "\n";
+        message += "Quantity: " + item.quantity + "\n";
+        message += "Price: ₹" + subtotal + "\n\n";
+    }
+
+    message += "Total Amount: ₹" + total;
+    message += "\n\nPlease confirm availability and delivery details.";
+
+    let phoneNumber = "917007263582";
+
+    let url = "https://wa.me/" + phoneNumber +
+              "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+showCart();
 </script>
 
 </body>
